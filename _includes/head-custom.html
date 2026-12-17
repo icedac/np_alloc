@@ -1,0 +1,16 @@
+{% include head-custom-google-analytics.html %}
+{% if page.url == "/" %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "@id": {{ '/' | absolute_url | append: '#source' | jsonify }},
+  "name": {{ site.title | jsonify }},
+  "description": {{ site.description | jsonify }},
+  "url": {{ '/' | absolute_url | jsonify }},
+  "codeRepository": {{ site.github.repository_url | jsonify }},
+  "programmingLanguage": "C++",
+  "license": {{ site.github.repository_url | append: '/blob/master/LICENSE' | jsonify }}
+}
+</script>
+{% endif %}

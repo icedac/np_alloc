@@ -1,11 +1,11 @@
-[![CI](https://github.com/icedac/np_alloc/actions/workflows/ci.yml/badge.svg)](https://github.com/icedac/np_alloc/actions/workflows/ci.yml)
-[![GitHub license](https://img.shields.io/github/license/icedac/potio.svg?style=flat-square)](./LICENSE)
-
 # np_alloc
 
-A high-performance, per-thread, lock-free memory allocator for C++17.
+[![Linux and Windows CI](https://github.com/icedac/np_alloc/actions/workflows/ci.yml/badge.svg)](https://github.com/icedac/np_alloc/actions/workflows/ci.yml)
+[![MIT license](https://img.shields.io/github/license/icedac/np_alloc.svg?style=flat-square)](https://github.com/icedac/np_alloc/blob/master/LICENSE)
 
-Written from scratch in 2009, inspired by ideas from jemalloc and tcmalloc. Designed to eliminate lock contention in multi-threaded, allocation-heavy workloads.
+np_alloc is a C++17 memory allocator for multithreaded programs. Each thread keeps its own free lists, grouped by block size. Reusing a local block avoids taking a shared lock, but each thread can retain unused memory.
+
+Written from scratch in 2009, inspired by ideas from jemalloc and tcmalloc.
 
 ## Architecture
 
@@ -26,7 +26,7 @@ np_alloc() → thread_local_pool (TLS)
 
 ## Build
 
-Cross-platform CMake build. Tested on MSVC 2022, GCC 13+, and Apple Clang.
+The [CMake project](https://github.com/icedac/np_alloc/blob/master/CMakeLists.txt) requires CMake 3.14 or later and a C++17 compiler. Tested on MSVC 2022, GCC 13+, and Apple Clang.
 
 ```bash
 cmake -B build -DCMAKE_BUILD_TYPE=Release
@@ -35,6 +35,10 @@ cmake --build build
 ```
 
 ## API
+
+Include [`np_alloc.h`](https://github.com/icedac/np_alloc/blob/master/src/np_alloc.h) and link the `np_alloc` static library. Allocate with `np_alloc(bytes)` and release the block with `np_free(ptr)` on the same thread.
+
+The [allocator](https://github.com/icedac/np_alloc/blob/master/src/np_alloc.cpp) falls back to `malloc` when the requested size plus the header and padding exceeds the largest pooled block. Use `np_free` in both cases.
 
 ```cpp
 void*    np_alloc(size_t bytes);
@@ -59,6 +63,8 @@ void     np_debug_print();   // dump mmap stats to stdout
 | **−** | Higher memory footprint — tunable via pool size constants |
 
 ## Benchmarks
+
+[`np_bench`](https://github.com/icedac/np_alloc/blob/master/bench/bench.cpp) compares `malloc` and `np_alloc` with the same sequence of allocation sizes. Run it on your target machine to compare timings for that environment.
 
 ### Linux x64 — GitHub Actions CI (GCC 13, Ubuntu, 2-core, 2026)
 

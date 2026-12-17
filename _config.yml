@@ -1,1 +1,23 @@
 theme: jekyll-theme-cayman
+title: np_alloc
+tagline: C++17 memory allocator with thread-local pools
+description: Build the np_alloc C++17 memory allocator with CMake and compare its thread-local pools with malloc in single-threaded and multithreaded benchmarks.
+url: https://icedac.github.io
+baseurl: /np_alloc
+repository: icedac/np_alloc
+lang: en-US
+
+titles_from_headings:
+  strip_title: true
+
+# Keep the Pages build focused on the README. The legacy test project
+# contains a machine-specific symlink that Jekyll cannot resolve.
+exclude:
+  - bench
+  - build
+  - CMakeLists.txt
+  - deps
+  - np_alloc_test
+  - solution
+  - src
+  - test
