@@ -21,3 +21,15 @@ exclude:
   - solution
   - src
   - test
+
+# Site ownership for Google and Bing. Both re-check the live page, so keep them.
+webmaster_verifications:
+  google: EarL43P8f8VMrijHzn0CXXDNIauDzPlbGUh5A1aKdRY
+  bing: E31F0F98AFF0BAAB227F708123FB8700
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      # A plain URL: jekyll-seo-tag 2.8 writes an invalid JSON-LD type for an image object.
+      image: /og.png
